@@ -13,3 +13,4 @@ rootProject.name = "PedroPathingDSL"
 
 include("callback-runner-jvm")
 include(":callback-runner-ivy")
+include(":callback-runner-solverslib")

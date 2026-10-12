@@ -55,6 +55,7 @@ publishing {
 
 dependencies {
     compileOnly(project(":"))
+    //noinspection Aligned16KB
     compileOnly("org.firstinspires.ftc:RobotCore:12.0.0")
     compileOnly("org.firstinspires.ftc:FtcCommon:12.0.0")
     api("com.pedropathing.ivy:core:1.1.1")

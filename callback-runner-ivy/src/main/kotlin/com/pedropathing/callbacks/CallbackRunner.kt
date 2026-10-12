@@ -17,7 +17,9 @@ class CallbackRunner(private val follower: Follower) : Command {
     override fun interruptedBehavior() = InterruptedBehavior.SUSPEND
     override fun conflictBehavior() = ConflictBehavior.QUEUE
     override fun blockedBehavior() = BlockedBehavior.QUEUE
-    override fun start() {}
+    override fun start() {
+        if (callbacksMap.isEmpty()) RobotLog.ww(TAG, "CallbackRunner started with no callbacks")
+    }
     override fun done() = false
     override fun execute() {
         val curve = follower.currentCurve()
@@ -38,8 +40,10 @@ class CallbackRunner(private val follower: Follower) : Command {
         if (condition == EndCondition.SUSPENDED) RobotLog.ii(TAG, "CallbackRunner was suspended")
     }
 
+    override fun toString() = TAG
+
     companion object {
-        const val TAG = "PedroPathingDSL"
+        const val TAG = "PedroPathingDSL CallbackRunner"
     }
 }
 
