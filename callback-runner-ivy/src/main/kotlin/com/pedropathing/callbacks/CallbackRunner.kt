@@ -22,7 +22,7 @@ class CallbackRunner(private val follower: Follower) : Command {
     }
     override fun done() = false
     override fun execute() {
-        val curve = follower.currentCurve()
+        val curve = follower.currentSegment()?.curve
         if (lastCurve != null && lastCurve != curve) callbacksMap -= lastCurve
         lastCurve = curve
         val currentCallbackList = callbacksMap[curve] ?: return
